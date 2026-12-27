@@ -1,0 +1,1941 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>구독 다이어트</title>
+<style>
+  :root {
+    --bg: #EFEAE0;
+    --surface: #FFFCF7;
+    --surface-soft: #F5F0E6;
+    --text: #1C1917;
+    --text-sub: #44403C;
+    --text-muted: #6E665E;
+    --line: #DDD4C4;
+    --dash: #C8BEA9;
+    --blue: #1C1917;
+    --blue-dark: #0C0A09;
+    --blue-soft: #EDE7DA;
+    --sky: #166534;
+    --green: #166534;
+    --green-soft: #EEF8F1;
+    --amber: #B45309;
+    --amber-soft: #FEF5E4;
+    --red: #C81E1E;
+    --red-soft: #FDECEC;
+    --purple: #7C2D12;
+    --purple-soft: #F8EFE8;
+    --shadow: 0 8px 24px rgba(28, 25, 23, 0.08), 0 1px 3px rgba(28, 25, 23, 0.06);
+    --shadow-sm: 0 3px 10px rgba(28, 25, 23, 0.05);
+    --radius: 10px;
+    --radius-sm: 8px;
+    --font-ui: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    --font-title: "Jua", "Pretendard", sans-serif;
+    --font-num: "JetBrains Mono", "Pretendard", ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background-color: var(--bg);
+    background-image: radial-gradient(rgba(28, 25, 23, 0.055) 1px, transparent 1px);
+    background-size: 18px 18px;
+    color: var(--text);
+    font-family: var(--font-ui);
+    font-size: 15px;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input, select, textarea { font-family: inherit; color: inherit; }
+  button {
+    cursor: pointer; border: none; background: none;
+    transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  button:active { transform: scale(0.97); }
+  a { transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease; }
+  a:active { transform: scale(0.98); }
+
+  .glyph { width: 20px; height: 20px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .app {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 18px 16px calc(104px + env(safe-area-inset-bottom));
+  }
+
+  @media (min-width: 780px) {
+    .app { max-width: 820px; padding: 28px 24px calc(112px + env(safe-area-inset-bottom)); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .preset-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  }
+
+  /* Header */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 4px 2px 16px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .brand h1 {
+    margin: 0; font-family: var(--font-title); font-size: 28px; font-weight: 400;
+    letter-spacing: -0.01em; color: var(--text); line-height: 1.08;
+  }
+  .brand p { margin: 3px 0 0; font-size: 13px; color: var(--text-sub); font-weight: 500; }
+  .btn-primary {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 44px; padding: 0 18px; border-radius: 10px;
+    background: var(--text);
+    color: #FFFCF7; font-size: 14px; font-weight: 700;
+    box-shadow: 0 5px 14px rgba(28, 25, 23, 0.22); white-space: nowrap;
+  }
+  .btn-primary:hover { background: #0C0A09; }
+  .btn-soft {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 44px; padding: 0 15px; border-radius: 10px;
+    background: var(--surface-soft); color: var(--text); font-size: 13.5px; font-weight: 700;
+    border: 1.5px solid var(--dash); white-space: nowrap;
+  }
+  .btn-danger {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 44px; padding: 0 15px; border-radius: 10px;
+    background: var(--red-soft); color: var(--red); font-size: 13.5px; font-weight: 700;
+    border: 1.5px solid var(--red); white-space: nowrap;
+  }
+
+  /* Hero - Thermal Receipt Slip with Zigzag Tear Edge */
+  .hero {
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 12px 12px 0 0;
+    padding: 22px 20px 26px;
+    border: 1px solid var(--line);
+    border-bottom: none;
+    box-shadow: 0 10px 28px rgba(28, 25, 23, 0.09);
+    margin-bottom: 24px;
+    position: relative;
+  }
+  .hero::before {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: repeating-linear-gradient(
+      90deg,
+      #1C1917 0, #1C1917 18px,
+      #C81E1E 18px, #C81E1E 30px,
+      #166534 30px, #166534 42px
+    );
+    border-radius: 12px 12px 0 0;
+    opacity: 0.88;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: -1px; right: -1px; bottom: -10px;
+    height: 11px;
+    background:
+      linear-gradient(-45deg, transparent 50%, var(--surface) 50%),
+      linear-gradient(45deg, transparent 50%, var(--surface) 50%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 0;
+    filter: drop-shadow(0 3px 2px rgba(28, 25, 23, 0.06));
+    pointer-events: none;
+  }
+  .hero-banner-wrap {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    padding: 20px 14px 16px;
+    margin: 4px 0 14px;
+    border: 1.5px dashed var(--dash);
+    background:
+      linear-gradient(96deg, rgba(255, 252, 247, 0.90) 0%, rgba(255, 252, 247, 0.72) 52%, rgba(255, 252, 247, 0.16) 100%),
+      url("hero-banner.jpg") right 48% / cover no-repeat;
+    text-align: left;
+  }
+  .hero-top { max-width: 100%; position: relative; z-index: 1; text-align: center; padding-top: 6px; }
+  .hero-label {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 12px; border-radius: 5px;
+    border: 2px dashed var(--text);
+    background: rgba(255, 252, 247, 0.92);
+    font-family: var(--font-ui);
+    font-size: 13.5px; font-weight: 900; letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+  .hero-amount {
+    font-family: var(--font-num); font-variant-numeric: tabular-nums;
+    font-size: 38px; font-weight: 800;
+    letter-spacing: -0.04em; margin: 2px 0 6px; line-height: 1.1;
+    color: var(--text);
+    text-shadow: 0 1px 0 rgba(255, 252, 247, 0.9);
+  }
+  .hero-sub {
+    font-size: 13px; font-weight: 700; color: var(--text-sub);
+    display: flex; flex-wrap: wrap; gap: 4px 7px; align-items: center; justify-content: flex-start;
+    padding-bottom: 0;
+    border-bottom: none;
+    text-shadow: 0 1px 0 rgba(255, 252, 247, 0.85);
+  }
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px; margin-top: 14px; position: relative; z-index: 1;
+  }
+  .hero-stat {
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-radius: 8px; padding: 10px 8px; min-width: 0;
+    text-align: center;
+  }
+  .hero-stat .k { font-size: 11.5px; color: var(--text-muted); font-weight: 700; }
+  .hero-stat .v {
+    font-family: var(--font-num); font-variant-numeric: tabular-nums;
+    font-size: 16.5px; font-weight: 800; margin-top: 3px; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+
+  .empty-img {
+    width: 118px; height: 118px; object-fit: contain;
+    margin: 0 auto 10px; display: block; border-radius: 20px;
+    filter: sepia(0.08) contrast(1.02);
+  }
+  .brand-mark {
+    width: 42px; height: 42px; border-radius: 10px;
+    background: var(--text);
+    color: #FFFCF7; display: inline-flex; align-items: center; justify-content: center;
+    box-shadow: 0 5px 12px rgba(28, 25, 23, 0.22); flex-shrink: 0;
+  }
+  .brand-mark .glyph { width: 21px; height: 21px; }
+  button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+    outline: 2.5px solid var(--red); outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+
+  .save-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: #EEF8F1;
+    border: 1.5px dashed #166534; border-radius: 10px;
+    padding: 14px 16px; margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  .save-banner strong { display: block; font-family: var(--font-title); font-size: 16.5px; font-weight: 400; color: #14532D; }
+  .save-banner span { font-size: 13px; color: #166534; font-weight: 600; }
+  .save-num { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 18px; font-weight: 800; color: #14532D; white-space: nowrap; }
+
+  /* Cards - Paper Slips */
+  .card {
+    background: var(--surface); border-radius: var(--radius);
+    border: 1px solid var(--line);
+    padding: 18px; box-shadow: var(--shadow); margin-bottom: 16px;
+  }
+  .card-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1.5px dashed var(--dash);
+  }
+  .card-title {
+    margin: 0; font-family: var(--font-title); font-size: 19px; font-weight: 400;
+    color: var(--text); letter-spacing: -0.01em; line-height: 1.2;
+  }
+  .card-meta { font-family: var(--font-num); font-size: 12px; color: var(--text-muted); font-weight: 700; }
+
+  /* Chips */
+  .chip-row {
+    display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px;
+    scrollbar-width: none; min-width: 0;
+  }
+  .chip-row::-webkit-scrollbar { display: none; }
+  .chip {
+    min-height: 40px; padding: 0 14px; border-radius: 8px;
+    background: var(--surface); border: 1.5px solid var(--dash);
+    color: var(--text-sub); font-size: 13px; font-weight: 700;
+    white-space: nowrap; flex-shrink: 0;
+  }
+  .chip.active {
+    background: var(--text); border-color: var(--text); color: #FFFCF7;
+    box-shadow: 0 4px 10px rgba(28, 25, 23, 0.18);
+  }
+
+  /* Subscription Item - Printed Line Item */
+  .sub-list { display: flex; flex-direction: column; gap: 8px; }
+  .sub-item-wrap {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--surface); border: 1px dashed var(--dash);
+    border-radius: 8px; padding: 4px 8px 4px 4px;
+  }
+  .sub-item-wrap.soft { background: var(--surface-soft); border-style: solid; border-color: var(--line); box-shadow: none; }
+  .sub-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    width: 100%; text-align: left; flex: 1; min-width: 0;
+    background: transparent; border: none;
+    border-radius: 6px; padding: 10px 6px 10px 10px;
+  }
+  .sub-del-btn {
+    width: 40px; height: 40px; border-radius: 8px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--red-soft); color: var(--red);
+    border: 1px solid rgba(200, 30, 30, 0.3);
+    flex-shrink: 0;
+  }
+  .sub-del-btn .glyph { width: 17px; height: 17px; }
+  .confirm-modal {
+    display: none; position: fixed; inset: 0; z-index: 110;
+    background: rgba(28, 25, 23, 0.52); backdrop-filter: blur(3px);
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .confirm-modal.open { display: flex; }
+  .confirm-card {
+    width: 100%; max-width: 340px; background: var(--surface);
+    border: 1.5px solid var(--text);
+    border-radius: 12px; padding: 24px 22px 20px;
+    box-shadow: 0 24px 54px rgba(28, 25, 23, 0.25);
+    text-align: center;
+  }
+  .confirm-card h3 { margin: 0 0 8px; font-family: var(--font-title); font-size: 20px; font-weight: 400; color: var(--text); }
+  .confirm-card p { margin: 0 0 20px; font-size: 14px; color: var(--text-sub); line-height: 1.58; }
+  .confirm-card .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sub-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+  .sub-icon {
+    width: 44px; height: 44px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-title); font-size: 20px; font-weight: 400; color: #fff; flex-shrink: 0;
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.16);
+  }
+  .sub-info { min-width: 0; flex: 1; }
+  .sub-name-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .sub-name { font-size: 15.5px; font-weight: 800; color: var(--text); letter-spacing: -0.02em; }
+  .sub-meta { font-size: 12.5px; color: var(--text-muted); margin-top: 3px; font-weight: 600; }
+  .sub-right { text-align: right; flex-shrink: 0; }
+  .sub-price { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 16px; font-weight: 800; color: var(--text); }
+  .sub-cycle { font-size: 11.5px; color: var(--text-muted); margin-top: 2px; font-weight: 700; }
+
+  /* Rubber Stamp Pills */
+  .pill {
+    display: inline-flex; align-items: center; padding: 2px 7px;
+    border-radius: 4px; font-size: 11px; font-weight: 800; white-space: nowrap;
+    letter-spacing: 0.01em;
+    border: 1.5px solid currentColor;
+  }
+  .pill.keep { background: var(--green-soft); color: var(--green); }
+  .pill.think { background: var(--amber-soft); color: var(--amber); transform: rotate(-1.5deg); }
+  .pill.cancel { background: var(--red-soft); color: var(--red); transform: rotate(-2.5deg); }
+  .pill.soon { background: var(--purple-soft); color: var(--purple); border-style: dashed; }
+
+  /* Category Bars */
+  .cat-list { display: flex; flex-direction: column; gap: 12px; }
+  .cat-row { display: flex; flex-direction: column; gap: 6px; }
+  .cat-top { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 700; }
+  .cat-top .amt { font-family: var(--font-num); font-variant-numeric: tabular-nums; color: var(--text-sub); }
+  .bar-track { height: 10px; background: var(--surface-soft); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 2px; transition: width 0.25s ease; }
+
+  /* Category group header */
+  .group-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 4px 8px; margin-top: 12px;
+    border-bottom: 1.5px dashed var(--dash);
+    margin-bottom: 8px;
+  }
+  .group-head:first-child { margin-top: 0; }
+  .group-name {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-title); font-size: 16.5px; font-weight: 400; color: var(--text);
+  }
+  .group-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+  .group-sub { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 12.5px; font-weight: 700; color: var(--text-muted); }
+
+  /* Presets */
+  .preset-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px;
+  }
+  .preset-btn {
+    display: flex; align-items: center; gap: 10px; text-align: left;
+    min-height: 56px; padding: 10px 11px; border-radius: 8px;
+    background: var(--surface-soft); border: 1px dashed var(--dash); min-width: 0;
+  }
+  .preset-btn:hover { border-style: solid; border-color: var(--text); background: var(--blue-soft); }
+  .preset-dot {
+    width: 34px; height: 34px; border-radius: 7px; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-title); font-size: 15px; font-weight: 400; flex-shrink: 0;
+  }
+  .preset-txt { min-width: 0; }
+  .preset-txt .n { font-size: 13.5px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .preset-txt .p { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  /* Inputs */
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 13px; font-weight: 700; color: var(--text-sub); margin-bottom: 6px; }
+  .input, .select, .textarea {
+    width: 100%; min-height: 46px; padding: 11px 14px;
+    border-radius: 8px; border: 1.5px solid var(--dash);
+    background: #FFFFFF; font-size: 14.5px; color: var(--text);
+    outline: none;
+  }
+  .input:focus, .select:focus, .textarea:focus { border-color: var(--text); background: #FFFCF7; box-shadow: 0 0 0 3px rgba(28, 25, 23, 0.08); }
+  .textarea { min-height: 86px; resize: vertical; line-height: 1.55; }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  .seg-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .seg button {
+    min-height: 44px; border-radius: 8px; font-size: 13.5px; font-weight: 700;
+    background: var(--surface-soft); color: var(--text-sub); border: 1.5px dashed var(--dash);
+  }
+  .seg button.active { background: var(--green-soft); border-style: solid; border-color: var(--green); color: var(--green); }
+  .seg button.active-think { background: var(--amber-soft); border-style: solid; border-color: var(--amber); color: var(--amber); }
+  .seg button.active-cancel { background: var(--red-soft); border-style: solid; border-color: var(--red); color: var(--red); }
+
+  /* Empty */
+  .empty {
+    text-align: center; padding: 26px 14px; color: var(--text-muted);
+  }
+  .empty strong { display: block; font-family: var(--font-title); color: var(--text); font-size: 19px; font-weight: 400; margin-bottom: 6px; }
+  .empty p { margin: 0 0 16px; font-size: 13.5px; line-height: 1.62; color: var(--text-sub); }
+
+  /* Panels */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Calendar */
+  .cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1.5px dashed var(--dash); }
+  .cal-nav { display: flex; align-items: center; gap: 5px; }
+  .cal-nav button {
+    min-width: 36px; height: 36px; border-radius: 7px;
+    background: var(--surface-soft); border: 1px solid var(--dash);
+    font-size: 13px; font-weight: 800; color: var(--text);
+    padding: 0 10px;
+  }
+  .cal-week {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    text-align: center; font-size: 12px; font-weight: 700; color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .cal-cell {
+    min-height: 46px; border-radius: 7px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 3px;
+    font-family: var(--font-num); font-variant-numeric: tabular-nums;
+    font-size: 13.5px; font-weight: 700; color: var(--text);
+    background: transparent; position: relative;
+  }
+  .cal-cell.empty { pointer-events: none; }
+  .cal-cell.today { background: var(--blue-soft); color: var(--text); border: 1.5px dashed var(--text); }
+  .cal-cell.selected { background: var(--text); color: #FFFCF7; }
+  .cal-dots { display: flex; gap: 3px; height: 5px; align-items: center; }
+  .cal-dot { width: 5px; height: 5px; border-radius: 999px; background: var(--green); }
+  .cal-dot.trim { background: var(--red); }
+  .cal-cell.selected .cal-dot { background: #FFFCF7; }
+  .cal-detail { margin-top: 14px; padding-top: 14px; border-top: 1.5px dashed var(--dash); }
+
+  /* Cancel shortcut grid */
+  .cancel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  @media (min-width: 780px) { .cancel-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .cancel-link {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    min-height: 48px; padding: 0 13px; border-radius: 8px;
+    background: var(--surface-soft); color: var(--text);
+    font-size: 13.5px; font-weight: 700; text-decoration: none;
+    border: 1px dashed var(--dash);
+  }
+  .cancel-link:hover { border-style: solid; border-color: var(--text); background: var(--blue-soft); }
+  .cancel-link span.go { font-size: 12px; color: var(--red); font-weight: 800; flex-shrink: 0; }
+
+  /* Live deal expandable accordion cards */
+  .deal-svc-list { display: grid; gap: 9px; }
+  @media (min-width: 780px) { .deal-svc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .svc-acc {
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px dashed var(--dash);
+    overflow: hidden;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+  }
+  .svc-acc[open] {
+    border-style: solid;
+    border-color: var(--text);
+    background: var(--surface-soft);
+    box-shadow: 0 6px 16px rgba(28, 25, 23, 0.08);
+  }
+  .svc-acc summary {
+    cursor: pointer; list-style: none;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    min-height: 52px; padding: 0 15px;
+    font-size: 14.5px; font-weight: 800; color: var(--text);
+    letter-spacing: -0.02em;
+  }
+  .svc-acc summary::-webkit-details-marker { display: none; }
+  .svc-acc .acc-right { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); font-weight: 700; }
+  .svc-acc[open] .acc-right { color: var(--red); }
+  .svc-acc .acc-body {
+    padding: 0 15px 15px;
+    border-top: 1px dashed var(--dash);
+  }
+  .svc-acc .acc-desc {
+    margin: 12px 0 12px;
+    font-size: 13.5px; line-height: 1.66; color: var(--text-sub);
+  }
+  .svc-acc .acc-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* Deal cards */
+  .deal-card {
+    background: var(--surface-soft); border-radius: 8px; padding: 15px;
+    border: 1px dashed var(--dash);
+    margin-bottom: 10px;
+  }
+  .deal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+  .deal-title { font-family: var(--font-title); font-size: 17px; font-weight: 400; color: var(--text); letter-spacing: -0.01em; }
+  .deal-body { font-size: 13.5px; color: var(--text-sub); line-height: 1.62; margin: 0 0 12px; }
+  .deal-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .deal-link {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 40px; padding: 0 14px; border-radius: 8px;
+    background: #FFFCF7; border: 1.5px solid var(--dash);
+    color: var(--text); font-size: 13px; font-weight: 700; text-decoration: none;
+  }
+  .deal-link.primary {
+    background: var(--text); border-color: var(--text); color: #FFFCF7;
+  }
+
+  /* Bottom Nav */
+  .bnav {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    background: rgba(255, 252, 247, 0.95); backdrop-filter: blur(14px);
+    border-top: 1.5px dashed var(--dash);
+    box-shadow: 0 -6px 20px rgba(28, 25, 23, 0.06);
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+  }
+  .bnav-inner {
+    max-width: 560px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+  }
+  .bnav button {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 3px; min-height: 52px; border-radius: 8px;
+    font-size: 12px; font-weight: 700; color: var(--text-muted);
+  }
+  .bnav button.active { background: var(--blue-soft); color: var(--text); border: 1px solid var(--dash); }
+
+  /* Modal Sheet */
+  .backdrop {
+    display: none; position: fixed; inset: 0; z-index: 90;
+    background: rgba(28, 25, 23, 0.48); backdrop-filter: blur(3px);
+    align-items: flex-end; justify-content: center;
+  }
+  .backdrop.open { display: flex; }
+  .sheet {
+    width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+    background: var(--surface); border-radius: 16px 16px 0 0;
+    border-top: 2px solid var(--text);
+    padding: 20px 20px calc(24px + env(safe-area-inset-bottom));
+    box-shadow: 0 -12px 40px rgba(28, 25, 23, 0.18);
+  }
+  @media (min-width: 780px) {
+    .backdrop { align-items: center; padding: 20px; }
+    .sheet { border-radius: 14px; border: 1.5px solid var(--text); }
+  }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1.5px dashed var(--dash); }
+  .sheet-head h2 { margin: 0; font-family: var(--font-title); font-size: 21px; font-weight: 400; color: var(--text); }
+  .sheet-close {
+    width: 40px; height: 40px; border-radius: 8px;
+    background: var(--surface-soft); border: 1px solid var(--dash);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .sheet-actions { display: flex; gap: 8px; margin-top: 16px; }
+  .sheet-actions .btn-primary { flex: 1; }
+
+  /* Toast */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom));
+    transform: translateX(-50%) translateY(12px);
+    background: var(--text); color: #FFFCF7; font-size: 13.5px; font-weight: 700;
+    padding: 11px 18px; border-radius: 8px; opacity: 0; pointer-events: none;
+    box-shadow: 0 8px 24px rgba(28, 25, 23, 0.24);
+    transition: all 0.2s ease; z-index: 120; white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  .hint { font-size: 12.5px; color: var(--text-muted); line-height: 1.55; margin: 7px 0 0; }
+  .footer-note { text-align: center; font-size: 12px; color: var(--text-muted); padding: 8px 10px 16px; line-height: 1.55; }
+  .confirm-bar {
+    display: none; margin-top: 12px; padding: 13px; border-radius: 8px;
+    background: var(--red-soft); border: 1.5px dashed var(--red);
+    align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .confirm-bar.open { display: flex; }
+  .confirm-bar span { font-size: 13.5px; font-weight: 700; color: var(--red); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2.1 5.9L20 11l-5.9 2.1L12 19l-2.1-5.9L4 11l5.9-2.1L12 3z"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1.5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg class="glyph"><use href="#i-tag"/></svg>
+      </div>
+      <div>
+        <h1>구독 다이어트</h1>
+        <p id="todayText">이번 달 구독료를 한눈에</p>
+      </div>
+    </div>
+    <button type="button" class="btn-primary" id="btnOpenAdd">
+      <svg class="glyph"><use href="#i-plus"/></svg>
+      <span>추가</span>
+    </button>
+  </header>
+
+  <!-- TAB 1: 요약 -->
+  <section class="panel active" id="panel-home">
+    <div class="hero">
+      <div class="hero-top">
+        <div class="hero-banner-wrap">
+          <div class="hero-label">RECEIPT · 이달의 구독 영수증</div>
+          <div class="hero-amount" id="heroMonthly">0원</div>
+          <div class="hero-sub">
+            <span id="heroYearly">1년 환산 0원</span>
+            <span>·</span>
+            <span id="heroCoffee">아메리카노 약 0잔 값</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="k">전체 구독</div>
+          <div class="v" id="statCount">0개</div>
+        </div>
+        <div class="hero-stat">
+          <div class="k">7일 내 결제</div>
+          <div class="v" id="statSoon">0건</div>
+        </div>
+        <div class="hero-stat">
+          <div class="k">정리 후보</div>
+          <div class="v" id="statTrim">0개</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="save-banner" id="saveBanner" style="display:none">
+      <div>
+        <strong id="saveTitle">고민중·해지예정 정리하면</strong>
+        <span id="saveSub">매달 고정비가 바로 줄어요</span>
+      </div>
+      <div class="save-num" id="saveYearly">연 0원</div>
+    </div>
+
+    <div class="card" id="calCard">
+      <div class="cal-head" style="margin-bottom:0;">
+        <div style="min-width:0;">
+          <h2 class="card-title" id="calTitle">월간 결제 캘린더</h2>
+          <span class="card-meta" id="calTotal">이번 달 예정 0원</span>
+        </div>
+        <div class="cal-nav">
+          <button type="button" id="calToggle" style="background:var(--blue-soft);color:var(--blue);">접기</button>
+        </div>
+      </div>
+      <div id="calBody" style="margin-top:12px;">
+        <div style="display:flex;align-items:center;justify-content:flex-start;gap:8px;margin-bottom:8px;">
+          <div class="cal-nav">
+            <button type="button" id="calPrev" aria-label="이전 달">‹</button>
+            <button type="button" id="calToday">오늘</button>
+            <button type="button" id="calNext" aria-label="다음 달">›</button>
+          </div>
+        </div>
+        <div class="cal-week"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-detail" id="calDetail"></div>
+      </div>
+    </div>
+
+    <div id="homeEmpty" class="card">
+      <div class="empty" style="padding-top:16px;">
+        <img src="empty-wallet.png" alt="귀여운 파란 지갑 일러스트" class="empty-img">
+        <strong>아직 등록한 구독이 없어요</strong>
+        <p>아래 인기 구독을 탭해서 바로 담거나<br>예시 데이터로 먼저 화면을 체험해 볼 수 있어요.</p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+          <button type="button" class="btn-primary" id="btnGoPreset">인기 구독 고르기</button>
+          <button type="button" class="btn-soft" id="btnLoadDemo">예시 데이터 체험</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="homeContent" style="display:none">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">다가오는 결제</h2>
+            <span class="card-meta" id="upcomingMeta">D-day 순</span>
+          </div>
+          <div class="sub-list" id="upcomingList"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">카테고리별 비중</h2>
+            <span class="card-meta">월 환산 기준</span>
+          </div>
+          <div class="cat-list" id="catList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: 구독 목록 -->
+  <section class="panel" id="panel-list">
+    <div class="chip-row" id="catFilterChips" style="margin-bottom:8px;">
+      <button type="button" class="chip active" data-cat="all">전체 종류</button>
+      <button type="button" class="chip" data-cat="OTT">OTT</button>
+      <button type="button" class="chip" data-cat="AI">AI</button>
+      <button type="button" class="chip" data-cat="음악">음악</button>
+      <button type="button" class="chip" data-cat="쇼핑·배달">쇼핑·배달</button>
+      <button type="button" class="chip" data-cat="클라우드">클라우드</button>
+      <button type="button" class="chip" data-cat="생산성·기타">생산성·기타</button>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;">
+      <div class="chip-row" id="filterChips">
+        <button type="button" class="chip active" data-filter="all">전체</button>
+        <button type="button" class="chip" data-filter="keep">유지</button>
+        <button type="button" class="chip" data-filter="think">고민중</button>
+        <button type="button" class="chip" data-filter="cancel">해지예정</button>
+      </div>
+      <button type="button" class="btn-soft" id="btnSort" style="min-height:40px;font-size:12.5px;padding:0 12px;">결제일순</button>
+    </div>
+
+    <div id="allList"></div>
+  </section>
+
+  <!-- TAB 3: 추가 · 절약 -->
+  <section class="panel" id="panel-add">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">결제 문자 복붙으로 자동 입력</h2>
+        <span class="pill keep">간편 입력</span>
+      </div>
+      <textarea class="textarea" id="pasteSms" placeholder="예: [Web발신] 신한카드 12/27 17,000원 넷플릭스 승인"></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px;align-items:center;">
+        <button type="button" class="btn-primary" id="btnParseSms" style="min-height:42px;">문구 채우기</button>
+        <span class="hint" id="parseHint" style="margin:0;">금액·결제일·서비스명을 자동으로 뽑아줘요.</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">종류별 인기 구독 추가</h2>
+        <span class="card-meta">27종 기본 요금</span>
+      </div>
+      <div class="chip-row" id="presetCatChips" style="margin-bottom:10px;">
+        <button type="button" class="chip active" data-pcat="all">전체</button>
+        <button type="button" class="chip" data-pcat="OTT">OTT</button>
+        <button type="button" class="chip" data-pcat="AI">AI</button>
+        <button type="button" class="chip" data-pcat="음악">음악</button>
+        <button type="button" class="chip" data-pcat="쇼핑·배달">쇼핑·배달</button>
+        <button type="button" class="chip" data-pcat="클라우드">클라우드</button>
+        <button type="button" class="chip" data-pcat="생산성·기타">생산성·기타</button>
+      </div>
+      <div id="presetGrid"></div>
+      <p class="hint">※ 기본 요금은 참고용이며 실제 결제 요금제·프로모션에 맞춰 수정해 주세요.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">절약 시뮬레이터</h2>
+        <span class="card-meta">고민중 + 해지예정</span>
+      </div>
+      <div id="trimList" class="sub-list"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);">
+        <span style="font-size:13.5px;font-weight:700;color:var(--text-sub);">끊으면 아끼는 금액</span>
+        <strong id="simTotal" style="font-family:var(--font-num);font-size:18px;color:var(--green);">월 0원 / 연 0원</strong>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">백업 · 복원</h2>
+        <span class="card-meta">기기 안 보관</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn-soft" id="btnExport">JSON 백업</button>
+        <label class="btn-soft" style="cursor:pointer;">
+          <span>파일 불러오기</span>
+          <input type="file" id="importFile" accept=".json,application/json" style="display:none">
+        </label>
+        <button type="button" class="btn-danger" id="btnClearDemo" style="display:none;">전체 비우기</button>
+      </div>
+      <div class="confirm-bar" id="clearConfirm">
+        <span>등록된 구독을 모두 지울까요?</span>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn-soft" id="btnCancelClear" style="min-height:36px;font-size:12.5px;">취소</button>
+          <button type="button" class="btn-danger" id="btnDoClear" style="min-height:36px;font-size:12.5px;">삭제</button>
+        </div>
+      </div>
+      <p class="hint">모든 구독 정보는 외부 서버로 전송되지 않고 이 기기 안에만 안전하게 저장돼요.</p>
+    </div>
+  </section>
+
+  <!-- TAB 4: 할인 팁 -->
+  <section class="panel" id="panel-deals">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">할인 · 절약</h2>
+        <span class="card-meta" id="dealsUpdated">기본 안내</span>
+      </div>
+      <div class="seg seg-2" id="dealSubTabs" style="margin-bottom:10px;">
+        <button type="button" data-dsub="latest" class="active">실시간 할인 검색</button>
+        <button type="button" data-dsub="tips">절약 팁</button>
+      </div>
+      <div class="chip-row" id="dealCatChips" style="margin-bottom:10px;">
+        <button type="button" class="chip active" data-dcat="all">전체</button>
+        <button type="button" class="chip" data-dcat="OTT">OTT</button>
+        <button type="button" class="chip" data-dcat="AI">AI</button>
+        <button type="button" class="chip" data-dcat="음악">음악</button>
+        <button type="button" class="chip" data-dcat="쇼핑·배달">쇼핑·배달</button>
+        <button type="button" class="chip" data-dcat="클라우드">클라우드</button>
+        <button type="button" class="chip" data-dcat="생산성·기타">생산성·기타</button>
+      </div>
+      <div id="liveDealBox">
+        <p style="margin:0 0 10px;font-size:12.5px;color:var(--text-sub);font-weight:700;">서비스를 눌러 할인 확인 포인트를 먼저 보고 이동해 보세요</p>
+        <div class="deal-svc-list" id="liveAccList">
+          <details class="svc-acc" data-deal-cat="OTT">
+            <summary><span>넷플릭스</span><span class="acc-right">요약 보기 ▾</span></summary>
+            <div class="acc-body">
+              <p class="acc-desc">• <strong>가장 유리한 경로:</strong> 네이버플러스 멤버십 연동(광고형 스탠다드 포함)<br>• 통신사(LG U+ 유독·KT·SKT) 구독팩 번들도 함께 비교해 보세요.</p>
+              <div class="acc-actions">
+                <a class="deal-link primary" href="https://nid.naver.com/membership/join">공식 혜택 이동하기 ›</a>
+                <a class="deal-link" href="https://search.naver.com/search.naver?query=%EB%84%B7%ED%94%8C%EB%A6%AD%EC%8A%A4+%ED%95%A0%EC%9D%B8+%EC%B5%9C%EC%8B%A0">최신 검색 ›</a>
+              </div>
+            </div>
+          </details>
+          <details class="svc-acc" data-deal-cat="OTT">
+            <summary><span>유튜브 프리미엄</span><span class="acc-right">요약 보기 ▾</span></summary>
+            <div class="acc-body">
+              <p class="acc-desc">• <strong>가장 유리한 경로:</strong> iOS 인앱 대신 <strong>공식 웹 결제</strong>(수수료 절약) · 라이트 요금제 확인<br>• 통신사 요금제 부가 혜택·제휴 카드 청구 할인도 비교해 보세요.</p>
+              <div class="acc-actions">
+                <a class="deal-link primary" href="https://www.youtube.com/premium">공식 요금제 이동하기 ›</a>
+                <a class="deal-link" href="https://search.naver.com/search.naver?query=%EC%9C%A0%ED%8A%9C%EB%B8%8C+%ED%94%84%EB%A6%AC%EB%AF%B8%EC%97%84+%ED%95%A0%EC%9D%B8+%EC%B5%9C%EC%8B%A0">최신 검색 ›</a>
+              </div>
+            </div>
+          </details>
+          <details class="svc-acc" data-deal-cat="OTT">
+            <summary><span>티빙</span><span class="acc-right">요약 보기 ▾</span></summary>
+            <div class="acc-body">
+              <p class="acc-desc">• <strong>가장 유리한 경로:</strong> 공식 이용권의 <strong>티빙 × 웨이브 더블</strong> 결합 · 광고형 · 연간권 할인 확인<br>• 통신사 제휴(LG U+ 유독 등) 할인도 함께 체크하세요.</p>
+              <div class="acc-actions">
+                <a class="deal-link primary" href="https://www.tving.com/pass">공식 이용권 이동하기 ›</a>
+                <a class="deal-link" href="https://search.naver.com/search.naver?query=%ED%8B%B0%EB%B9%99+%ED%95%A0%EC%9D%B8+%EC%B5%9C%EC%8B%A0">최신 검색 ›</a>
+              </div>
+            </div>
+          </details>
+          <details class="svc-acc" data-deal-cat="OTT">
+            <summary><span>디즈니+</span><span class="acc-right">요약 보기 ▾</span></summary>
+            <div class="acc-body">
+              <p class="acc-desc">• <strong>가장 유리한 경로:</strong> 공식 <strong>연간권 프로모션</strong> 또는 통신사·티빙 3팩 결합 이용권<br>• 안 볼 때는 월 단위로 쉬었다 다시 켜기 좋아요.</p>
+              <div class="acc-actions">
+                <a class="deal-link primary" href="https://www.disneyplus.com/ko-kr">공식 요금제 이동하기 ›</a>
+                <a class="deal-link" href="https://search.naver.com/search.naver?query=%EB%94%94%EC%A6%88%EB%8B%88%ED%94%8C%EB%9F%AC%EC%8A%A4+%ED%95%A0%EC%9D%B8+%EC%B5%9C%EC%8B%A0">최신 검색 ›</a>
+              </div>
+            </div>
+          </details>
+          <details class="svc-acc" data-deal-cat="OTT">
+            <summary><span>웨이브</span><span class="acc-right">요약 보기 ▾</span></summary>
+            <div class="acc-body">
+              <p class="acc-desc">• <strong>가장 유리한 경로:</strong> 공식 <strong>티빙 × 웨이브 더블</strong> 결합권·연간권 할인 확인<br>• 우주패스 등 통신사 제휴 혜택도 비교해 보세요.</p>
+              <div class="acc-actions">
+                <a class="deal-link primary" href="https://www.wavve.com/voucher/index.html">공식 이용권 이동하기 ›</a>
+                <a class="deal-link" href="https://search.naver.com/search.naver?query=%EC%9B%A8%EC%9D%B4%EB%B8%8C+%ED%95%A0%EC%9D%B8+%EC%B5%9C%EC%8B%A0">최신 검색 ›</a>
+              </div>
+            </div>
+          </details>
+          <details class="svc-acc" data-deal-cat="AI">
+            <summary><span>ChatGPT</span><span class="acc-right">요약 보기 ▾</span></summary>
+            <div class="acc-body">
+              <p class="acc-desc">• <strong>가장 유리한 경로:</strong> 앱스토어 인앱 대신 <strong>공식 웹 결제</strong> · 가벼운 사용은 하위 요금제 비교<br>• 쓰는 달에만 결제하고 다음 달엔 해지 예약도 팁!</p>
+              <div class="acc-actions">
+                <a class="deal-link primary" href="https://chatgpt.com/pricing">공식 요금제 이동하기 ›</a>
+                <a class="deal-link" href="https://search.naver.com/search.naver?query=ChatGPT+%EA%B5%AC%EB%8F%85+%ED%95%A0%EC%9D%B8+%EC%B5%9C%EC%8B%A0">최신 검색 ›</a>
+              </div>
+            </div>
+          </details>
+          <details class="svc-acc" data-deal-cat="AI">
+            <summary><span>클로드 Pro</span><span class="acc-right">요약 보기 ▾</span></summary>
+            <div class="acc-body">
+              <p class="acc-desc">• <strong>가장 유리한 경로:</strong> 꾸준히 쓴다면 <strong>공식 웹 연간 결제</strong>로 월 단가 절약<br>• 모바일 인앱 결제보다 웹 직접 결제가 보통 유리해요.</p>
+              <div class="acc-actions">
+                <a class="deal-link primary" href="https://claude.ai/upgrade">공식 요금제 이동하기 ›</a>
+                <a class="deal-link" href="https://search.naver.com/search.naver?query=%ED%81%B4%EB%A1%9C%EB%93%9C+Pro+%ED%95%A0%EC%9D%B8+%EC%B5%9C%EC%8B%A0">최신 검색 ›</a>
+              </div>
+            </div>
+          </details>
+          <details class="svc-acc" data-deal-cat="AI">
+            <summary><span>Google AI</span><span class="acc-right">요약 보기 ▾</span></summary>
+            <div class="acc-body">
+              <p class="acc-desc">• <strong>가장 유리한 경로:</strong> <strong>Google One 연간 결제</strong>(저장공간 포함 → 별도 클라우드 해지 가능)<br>• 월 결제 대비 연간 할인 폭을 바로 비교해 보세요.</p>
+              <div class="acc-actions">
+                <a class="deal-link primary" href="https://one.google.com/about/plans">공식 요금제 이동하기 ›</a>
+                <a class="deal-link" href="https://search.naver.com/search.naver?query=Google+AI+Pro+%EC%A0%9C%EB%AF%B8%EB%82%98%EC%9D%B4+%ED%95%A0%EC%9D%B8">최신 검색 ›</a>
+              </div>
+            </div>
+          </details>
+          <details class="svc-acc" data-deal-cat="AI">
+            <summary><span>퍼플렉시티</span><span class="acc-right">요약 보기 ▾</span></summary>
+            <div class="acc-body">
+              <p class="acc-desc">• <strong>가장 유리한 경로:</strong> 공식 <strong>연간 요금제</strong> 및 통신사 제휴 무료 체험 프로모션 체크<br>• 다른 AI 구독과 겹치면 1개로 통합해 보세요.</p>
+              <div class="acc-actions">
+                <a class="deal-link primary" href="https://www.perplexity.ai/pro">공식 요금제 이동하기 ›</a>
+                <a class="deal-link" href="https://search.naver.com/search.naver?query=%ED%8D%BC%ED%94%8C%EB%A0%89%EC%8B%9C%ED%8B%B0+Pro+%ED%95%A0%EC%9D%B8">최신 검색 ›</a>
+              </div>
+            </div>
+          </details>
+          <details class="svc-acc" data-deal-cat="음악">
+            <summary><span>스포티파이</span><span class="acc-right">요약 보기 ▾</span></summary>
+            <div class="acc-body">
+              <p class="acc-desc">• <strong>가장 유리한 경로:</strong> <strong>네이버플러스 멤버십</strong> 연동 혜택 먼저 확인<br>• 무료(광고) 티어와 유료 프리미엄 차이도 체크해 보세요.</p>
+              <div class="acc-actions">
+                <a class="deal-link primary" href="https://www.spotify.com/kr-ko/premium/">공식 요금제 이동하기 ›</a>
+                <a class="deal-link" href="https://search.naver.com/search.naver?query=%EC%8A%A4%ED%8F%AC%ED%8B%B0%ED%8C%8C%EC%9D%B4+%ED%95%A0%EC%9D%B8+%EC%B5%9C%EC%8B%A0">최신 검색 ›</a>
+              </div>
+            </div>
+          </details>
+          <details class="svc-acc" data-deal-cat="음악">
+            <summary><span>멜론</span><span class="acc-right">요약 보기 ▾</span></summary>
+            <div class="acc-body">
+              <p class="acc-desc">• <strong>가장 유리한 경로:</strong> 멜론 공식 <strong>신규·복귀 특가 이용권</strong> 및 통신사 멤버십 할인<br>• 다른 음악 앱과 중복 결제 여부도 확인하세요.</p>
+              <div class="acc-actions">
+                <a class="deal-link primary" href="https://www.melon.com/buy/pamphlet/all.htm">공식 이용권 이동하기 ›</a>
+                <a class="deal-link" href="https://search.naver.com/search.naver?query=%EB%A9%9C%EB%A1%A0+%ED%95%A0%EC%9D%B8+%EC%9D%B4%EB%B2%A4%ED%8A%B8">최신 검색 ›</a>
+              </div>
+            </div>
+          </details>
+          <details class="svc-acc" data-deal-cat="쇼핑·배달">
+            <summary><span>쿠팡와우</span><span class="acc-right">요약 보기 ▾</span></summary>
+            <div class="acc-body">
+              <p class="acc-desc">• <strong>가장 유리한 경로:</strong> 멤버십 관리에서 이용 내역 확인 + 제휴 신용카드 회비 캐시백 조건 체크<br>• 쿠팡이츠·쿠팡플레이 본전 계산해 보세요.</p>
+              <div class="acc-actions">
+                <a class="deal-link primary" href="https://www.coupang.com/np/memberships">공식 멤버십 이동하기 ›</a>
+                <a class="deal-link" href="https://search.naver.com/search.naver?query=%EC%BF%A0%ED%8C%A1%EC%99%80%EC%9A%B0+%ED%95%A0%EC%9D%B8+%EC%B9%B4%EB%93%9C">최신 검색 ›</a>
+              </div>
+            </div>
+          </details>
+          <details class="svc-acc" data-deal-cat="쇼핑·배달">
+            <summary><span>네이버 멤버십</span><span class="acc-right">요약 보기 ▾</span></summary>
+            <div class="acc-body">
+              <p class="acc-desc">• <strong>가장 유리한 경로:</strong> <strong>연간권 결제</strong> + 디지털 콘텐츠(넷플릭스 등) 1종 무료 선택<br>• 컬리·배민·OTT 중복 혜택을 합치면 가장 크게 줄어요.</p>
+              <div class="acc-actions">
+                <a class="deal-link primary" href="https://nid.naver.com/membership/join">공식 멤버십 이동하기 ›</a>
+                <a class="deal-link" href="https://search.naver.com/search.naver?query=%EB%84%A4%EC%9D%B4%EB%B2%84+%EB%A9%A4%EB%B2%84%EC%8B%AD+%ED%95%A0%EC%9D%B8">최신 검색 ›</a>
+              </div>
+            </div>
+          </details>
+          <details class="svc-acc" data-deal-cat="쇼핑·배달">
+            <summary><span>배민클럽</span><span class="acc-right">요약 보기 ▾</span></summary>
+            <div class="acc-body">
+              <p class="acc-desc">• <strong>가장 유리한 경로:</strong> 기존 가입자 <strong>프로모션 가격 유지</strong> 확인(해지 시 재가입가 상승 주의)<br>• 제휴 카드·타 멤버십 결합 할인 여부도 확인하세요.</p>
+              <div class="acc-actions">
+                <a class="deal-link primary" href="https://www.baemin.com/">공식 사이트 이동하기 ›</a>
+                <a class="deal-link" href="https://search.naver.com/search.naver?query=%EB%B0%B0%EB%AF%BC%ED%81%B4%EB%9F%BD+%ED%95%A0%EC%9D%B8+%EC%9D%B4%EB%B2%A4%ED%8A%B8">최신 검색 ›</a>
+              </div>
+            </div>
+          </details>
+          <details class="svc-acc" data-deal-cat="클라우드">
+            <summary><span>iCloud+</span><span class="acc-right">요약 보기 ▾</span></summary>
+            <div class="acc-body">
+              <p class="acc-desc">• <strong>가장 유리한 경로:</strong> <strong>가족 공유</strong>(최대 6명)로 용량 나누기 · 불필요한 사진 정리로 용량 다운그레이드</p>
+              <div class="acc-actions">
+                <a class="deal-link primary" href="https://www.apple.com/kr/icloud/">공식 요금제 이동하기 ›</a>
+                <a class="deal-link" href="https://search.naver.com/search.naver?query=iCloud+%EA%B0%80%EC%A1%B1+%EA%B3%B5%EC%9C%A0+%ED%95%A0%EC%9D%B8">최신 검색 ›</a>
+              </div>
+            </div>
+          </details>
+          <details class="svc-acc" data-deal-cat="클라우드">
+            <summary><span>Google One</span><span class="acc-right">요약 보기 ▾</span></summary>
+            <div class="acc-body">
+              <p class="acc-desc">• <strong>가장 유리한 경로:</strong> <strong>연간 결제</strong> 전환 + 가족 공유(최대 5명 추가)<br>• AI 구독 요금제와 중복되지 않게 합쳐 보세요.</p>
+              <div class="acc-actions">
+                <a class="deal-link primary" href="https://one.google.com/about/plans">공식 요금제 이동하기 ›</a>
+                <a class="deal-link" href="https://search.naver.com/search.naver?query=Google+One+%EC%97%B0%EA%B0%84+%ED%95%A0%EC%9D%B8">최신 검색 ›</a>
+              </div>
+            </div>
+          </details>
+          <details class="svc-acc" data-deal-cat="생산성·기타">
+            <summary><span>MS 365</span><span class="acc-right">요약 보기 ▾</span></summary>
+            <div class="acc-body">
+              <p class="acc-desc">• <strong>가장 유리한 경로:</strong> <strong>연간 결제 · Family 요금제</strong>(최대 6명) + OneDrive 1TB로 타 클라우드 대체</p>
+              <div class="acc-actions">
+                <a class="deal-link primary" href="https://www.microsoft.com/ko-kr/microsoft-365/buy/compare-all-microsoft-365-products">공식 요금제 이동하기 ›</a>
+                <a class="deal-link" href="https://search.naver.com/search.naver?query=MS+365+%ED%95%A0%EC%9D%B8+%ED%94%84%EB%A1%9C%EB%AA%A8%EC%85%98">최신 검색 ›</a>
+              </div>
+            </div>
+          </details>
+          <details class="svc-acc" data-deal-cat="생산성·기타">
+            <summary><span>어도비</span><span class="acc-right">요약 보기 ▾</span></summary>
+            <div class="acc-body">
+              <p class="acc-desc">• <strong>가장 유리한 경로:</strong> 공식 <strong>프로모션 페이지</strong> 및 해지 단계 유지 할인 오퍼 확인(약정 위약금 주의)</p>
+              <div class="acc-actions">
+                <a class="deal-link primary" href="https://www.adobe.com/kr/creativecloud/plans.html">공식 요금제 이동하기 ›</a>
+                <a class="deal-link" href="https://search.naver.com/search.naver?query=%EC%96%B4%EB%8F%84%EB%B9%84+%ED%95%A0%EC%9D%B8+%ED%94%84%EB%A1%9C%EB%AA%A8%EC%85%98">최신 검색 ›</a>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div id="dealsList" style="display:none;">
+        <div class="deal-card" data-deal-cat="OTT">
+          <div class="deal-head"><span class="deal-title">네이버플러스·통신사 결합 혜택</span><span class="pill keep">결합</span></div>
+          <p class="deal-body">네이버플러스 멤버십의 디지털 콘텐츠 선택이나 SKT·KT·LG U+ 구독 플랫폼 결합을 쓰면 OTT 단독 결제보다 아낄 수 있어요.</p>
+          <div class="deal-actions">
+            <a class="deal-link" href="https://search.naver.com/search.naver?query=OTT+%ED%86%B5%EC%8B%A0%EC%82%AC+%EA%B2%B0%ED%95%A9+%ED%95%A0%EC%9D%B8">네이버 검색</a>
+            <a class="deal-link" href="https://www.google.com/search?q=OTT+%ED%86%B5%EC%8B%A0%EC%82%AC+%EA%B2%B0%ED%95%A9+%ED%95%A0%EC%9D%B8">구글 검색</a>
+          </div>
+        </div>
+        <div class="deal-card" data-deal-cat="OTT">
+          <div class="deal-head"><span class="deal-title">광고형 요금제 · 연간 결제 비교</span><span class="pill keep">요금제</span></div>
+          <p class="deal-body">혼자 보거나 가볍게 보는 OTT는 광고형 요금제나 연간 결제 할인율을 먼저 비교해 보세요. 안 보는 달은 해지 후 재구독하는 편이 유리해요.</p>
+          <div class="deal-actions">
+            <a class="deal-link" href="https://search.naver.com/search.naver?query=%EB%84%B7%ED%94%8C%EB%A6%AD%EC%8A%A4+%ED%8B%B0%EB%B9%99+%ED%95%A0%EC%9D%B8+%EB%B0%A9%EB%B2%95">네이버 검색</a>
+            <a class="deal-link" href="https://www.google.com/search?q=%EB%84%B7%ED%94%8C%EB%A6%AD%EC%8A%A4+%ED%8B%B0%EB%B9%99+%ED%95%A0%EC%9D%B8+%EB%B0%A9%EB%B2%95">구글 검색</a>
+          </div>
+        </div>
+        <div class="deal-card" data-deal-cat="AI">
+          <div class="deal-head"><span class="deal-title">안 쓰는 달 쉬기 · 무료 티어 활용</span><span class="pill keep">절약</span></div>
+          <p class="deal-body">AI 유료 플랜은 월 29,000원대라 여러 개 겹치기 쉬워요. 주력 1개만 남기고 나머지는 무료 티어 또는 필요할 때만 결제해 보세요.</p>
+          <div class="deal-actions">
+            <a class="deal-link" href="https://search.naver.com/search.naver?query=ChatGPT+%ED%81%B4%EB%A1%9C%EB%93%9C+%EA%B5%AC%EB%8F%85+%ED%95%A0%EC%9D%B8">네이버 검색</a>
+            <a class="deal-link" href="https://www.google.com/search?q=ChatGPT+%ED%81%B4%EB%A1%9C%EB%93%9C+%EA%B5%AC%EB%8F%85+%ED%95%A0%EC%9D%B8">구글 검색</a>
+          </div>
+        </div>
+        <div class="deal-card" data-deal-cat="AI">
+          <div class="deal-head"><span class="deal-title">연간 결제 · 학생/가족 플랜 확인</span><span class="pill keep">플랜</span></div>
+          <p class="deal-body">일부 AI·생산성 서비스는 연간 결제 할인이나 학생·가족 공유 혜택을 제공해요. 결제 전 공식 요금제 페이지를 확인해 보세요.</p>
+          <div class="deal-actions">
+            <a class="deal-link" href="https://search.naver.com/search.naver?query=AI+%EA%B5%AC%EB%8F%85+%EC%97%B0%EA%B0%84%EA%B2%B0%EC%A0%9C+%ED%95%A0%EC%9D%B8">네이버 검색</a>
+            <a class="deal-link" href="https://www.google.com/search?q=AI+%EA%B5%AC%EB%8F%85+%EC%97%B0%EA%B0%84%EA%B2%B0%EC%A0%9C+%ED%95%A0%EC%9D%B8">구글 검색</a>
+          </div>
+        </div>
+        <div class="deal-card" data-deal-cat="음악">
+          <div class="deal-head"><span class="deal-title">통신사 멤버십 · 가족/듀오 요금제</span><span class="pill keep">제휴</span></div>
+          <p class="deal-body">멜론·지니·스포티파이 등은 통신사 제휴 할인이나 가족·듀오 요금제를 쓰면 1인당 단가를 크게 낮출 수 있어요.</p>
+          <div class="deal-actions">
+            <a class="deal-link" href="https://search.naver.com/search.naver?query=%EC%9D%8C%EC%95%85+%EC%8A%A4%ED%8A%B8%EB%A6%AC%EB%B0%8D+%ED%95%A0%EC%9D%B8+%EC%A0%9C%ED%9C%B4">네이버 검색</a>
+            <a class="deal-link" href="https://www.google.com/search?q=%EC%9D%8C%EC%95%85+%EC%8A%A4%ED%8A%B8%EB%A6%AC%EB%B0%8D+%ED%95%A0%EC%9D%B8+%EC%A0%9C%ED%9C%B4">구글 검색</a>
+          </div>
+        </div>
+        <div class="deal-card" data-deal-cat="쇼핑·배달">
+          <div class="deal-head"><span class="deal-title">무료배송·적립으로 월 본전 계산</span><span class="pill keep">체크</span></div>
+          <p class="deal-body">쿠팡와우·네이버플러스·배민클럽·컬리멤버스는 이번 달 실제 받은 무료배송/적립 금액이 월 회비를 넘는지 한 번씩 점검해 보세요.</p>
+          <div class="deal-actions">
+            <a class="deal-link" href="https://search.naver.com/search.naver?query=%EB%B0%B0%EB%AF%BC%ED%81%B4%EB%9F%BD+%EC%BF%A0%ED%8C%A1%EC%99%80%EC%9A%B0+%EC%B9%B4%EB%93%9C+%ED%95%A0%EC%9D%B8">네이버 검색</a>
+            <a class="deal-link" href="https://www.google.com/search?q=%EB%B0%B0%EB%AF%BC%ED%81%B4%EB%9F%BD+%EC%BF%A0%ED%8C%A1%EC%99%80%EC%9A%B0+%EC%B9%B4%EB%93%9C+%ED%95%A0%EC%9D%B8">구글 검색</a>
+          </div>
+        </div>
+        <div class="deal-card" data-deal-cat="클라우드">
+          <div class="deal-head"><span class="deal-title">가족 공유로 저장공간 나누기</span><span class="pill keep">공유</span></div>
+          <p class="deal-body">iCloud+나 Google One 대용량 플랜은 가족 공유를 켜면 같은 가격으로 여러 기기·가족이 함께 쓸 수 있어요.</p>
+          <div class="deal-actions">
+            <a class="deal-link" href="https://search.naver.com/search.naver?query=Google+One+iCloud+%EA%B0%80%EC%A1%B1+%EA%B3%B5%EC%9C%A0+%ED%95%A0%EC%9D%B8">네이버 검색</a>
+            <a class="deal-link" href="https://www.google.com/search?q=Google+One+iCloud+%EA%B0%80%EC%A1%B1+%EA%B3%B5%EC%9C%A0+%ED%95%A0%EC%9D%B8">구글 검색</a>
+          </div>
+        </div>
+        <div class="deal-card" data-deal-cat="생산성·기타">
+          <div class="deal-head"><span class="deal-title">MS 365 패밀리 · 연간 결제 시즌 체크</span><span class="pill keep">연간</span></div>
+          <p class="deal-body">MS 365·어도비·노션은 개인 월결제보다 연간 결제나 패밀리 플랜(인원 분담) 단가가 훨씬 저렴한 경우가 많아요.</p>
+          <div class="deal-actions">
+            <a class="deal-link" href="https://search.naver.com/search.naver?query=MS+365+%EC%96%B4%EB%8F%84%EB%B9%84+%ED%95%A0%EC%9D%B8+%ED%94%84%EB%A1%9C%EB%AA%A8%EC%85%98">네이버 검색</a>
+            <a class="deal-link" href="https://www.google.com/search?q=MS+365+%EC%96%B4%EB%8F%84%EB%B9%84+%ED%95%A0%EC%9D%B8+%ED%94%84%EB%A1%9C%EB%AA%A8%EC%85%98">구글 검색</a>
+          </div>
+        </div>
+      </div>
+      <p class="hint">※ 검색 결과를 통해 공식 요금제·할인 조건을 바로 확인할 수 있어요. 오래된 가격 혼동을 막기 위해 고정 할인 금액은 표시하지 않아요.</p>
+    </div>
+
+    <details class="card" style="padding:16px 18px;">
+      <summary style="cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;font-size:15.5px;font-weight:800;color:var(--text);">
+        <span>공식 해지 · 구독 관리 바로가기 (12곳)</span>
+        <span style="font-size:12px;color:var(--blue);font-weight:700;">펼치기 ▾</span>
+      </summary>
+      <div class="cancel-grid" style="margin-top:12px;">
+        <a class="cancel-link" href="https://www.netflix.com/cancelplan"><span>넷플릭스</span><span class="go">이동 ›</span></a>
+        <a class="cancel-link" href="https://www.youtube.com/paid_memberships"><span>유튜브 프리미엄</span><span class="go">이동 ›</span></a>
+        <a class="cancel-link" href="https://www.tving.com/my/membership"><span>티빙</span><span class="go">이동 ›</span></a>
+        <a class="cancel-link" href="https://www.disneyplus.com/account"><span>디즈니+</span><span class="go">이동 ›</span></a>
+        <a class="cancel-link" href="https://www.coupang.com/np/memberships"><span>쿠팡와우</span><span class="go">이동 ›</span></a>
+        <a class="cancel-link" href="https://nid.naver.com/membership/my"><span>네이버플러스</span><span class="go">이동 ›</span></a>
+        <a class="cancel-link" href="https://www.spotify.com/kr-ko/account/overview/"><span>스포티파이</span><span class="go">이동 ›</span></a>
+        <a class="cancel-link" href="https://www.melon.com/buy/pamphlet/all.htm"><span>멜론</span><span class="go">이동 ›</span></a>
+        <a class="cancel-link" href="https://chatgpt.com/#settings/Subscription"><span>ChatGPT</span><span class="go">이동 ›</span></a>
+        <a class="cancel-link" href="https://claude.ai/settings/billing"><span>클로드</span><span class="go">이동 ›</span></a>
+        <a class="cancel-link" href="https://support.apple.com/ko-kr/118428"><span>iCloud+</span><span class="go">이동 ›</span></a>
+        <a class="cancel-link" href="https://one.google.com/settings"><span>Google One</span><span class="go">이동 ›</span></a>
+      </div>
+      <p class="hint">※ 각 서비스의 공식 계정·멤버십 관리 페이지로 이동해요. 로그인 후 해지 또는 일시정지할 수 있습니다.</p>
+    </details>
+  </section>
+
+  <p class="footer-note">구독 다이어트 · 개인 고정비 기록 도구<br>자동 결제 연동이나 해지 대행 없이 직접 관리해요.</p>
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bnav" aria-label="하단 메뉴">
+  <div class="bnav-inner">
+    <button type="button" class="active" data-tab="home">
+      <svg class="glyph"><use href="#i-home"/></svg>
+      <span>요약</span>
+    </button>
+    <button type="button" data-tab="list">
+      <svg class="glyph"><use href="#i-list"/></svg>
+      <span>구독 목록</span>
+    </button>
+    <button type="button" data-tab="add">
+      <svg class="glyph"><use href="#i-spark"/></svg>
+      <span>추가·절약</span>
+    </button>
+    <button type="button" data-tab="deals">
+      <svg class="glyph"><use href="#i-tag"/></svg>
+      <span>할인 팁</span>
+    </button>
+  </div>
+</nav>
+
+<!-- Add/Edit Modal -->
+<div class="backdrop" id="modalBackdrop">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <h2 id="sheetTitle">구독 추가</h2>
+      <button type="button" class="sheet-close" id="btnCloseSheet" aria-label="닫기">
+        <svg class="glyph"><use href="#i-x"/></svg>
+      </button>
+    </div>
+
+    <div class="field">
+      <label for="fName">서비스 이름</label>
+      <input type="text" id="fName" class="input" placeholder="예: 넷플릭스, 쿠팡와우">
+    </div>
+
+    <div class="row-2">
+      <div class="field">
+        <label for="fPrice">결제 금액 (원)</label>
+        <input type="number" id="fPrice" class="input" placeholder="13500" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label>결제 주기</label>
+        <div class="seg seg-2" id="segCycle">
+          <button type="button" data-cycle="monthly" class="active">월간</button>
+          <button type="button" data-cycle="yearly">연간</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row-2">
+      <div class="field">
+        <label for="fDay">결제일 (매월 N일)</label>
+        <input type="number" id="fDay" class="input" min="1" max="31" placeholder="15" inputmode="numeric">
+      </div>
+      <div class="field" id="fMonthWrap" style="display:none">
+        <label for="fMonth">결제 월 (연간)</label>
+        <select id="fMonth" class="select">
+          <option value="1">1월</option><option value="2">2월</option><option value="3">3월</option>
+          <option value="4">4월</option><option value="5">5월</option><option value="6">6월</option>
+          <option value="7">7월</option><option value="8">8월</option><option value="9">9월</option>
+          <option value="10">10월</option><option value="11">11월</option><option value="12">12월</option>
+        </select>
+      </div>
+      <div class="field" id="fCatWrap">
+        <label for="fCat">종류 (카테고리)</label>
+        <select id="fCat" class="select">
+          <option value="OTT">OTT</option>
+          <option value="AI">AI</option>
+          <option value="음악">음악</option>
+          <option value="쇼핑·배달">쇼핑·배달</option>
+          <option value="클라우드">클라우드</option>
+          <option value="생산성·기타">생산성·기타</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field" id="fCatAltWrap" style="display:none">
+      <label for="fCatAlt">종류 (카테고리)</label>
+      <select id="fCatAlt" class="select">
+        <option value="OTT">OTT</option>
+        <option value="AI">AI</option>
+        <option value="음악">음악</option>
+        <option value="쇼핑·배달">쇼핑·배달</option>
+        <option value="클라우드">클라우드</option>
+        <option value="생산성·기타">생산성·기타</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>유지 상태</label>
+      <div class="seg" id="segStatus">
+        <button type="button" data-status="keep" class="active">유지</button>
+        <button type="button" data-status="think">고민중</button>
+        <button type="button" data-status="cancel">해지예정</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="fMemo">메모 (선택)</label>
+      <input type="text" id="fMemo" class="input" placeholder="예: 가족 공유, 삼성카드 자동이체">
+    </div>
+
+    <div class="confirm-bar" id="deleteConfirm">
+      <span>이 구독을 삭제할까요?</span>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="btn-soft" id="btnCancelDel" style="min-height:36px;font-size:12.5px;">취소</button>
+        <button type="button" class="btn-danger" id="btnDoDel" style="min-height:36px;font-size:12.5px;">삭제</button>
+      </div>
+    </div>
+
+    <div class="sheet-actions">
+      <button type="button" class="btn-danger" id="btnAskDel" style="display:none" aria-label="삭제">
+        <svg class="glyph"><use href="#i-trash"/></svg>
+      </button>
+      <button type="button" class="btn-primary" id="btnSaveSub">저장하기</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Confirm Popup -->
+<div class="confirm-modal" id="quickDelModal" role="dialog" aria-modal="true" aria-labelledby="quickDelTitle">
+  <div class="confirm-card">
+    <h3 id="quickDelTitle">이 구독을 삭제하겠습니까?</h3>
+    <p id="quickDelDesc">선택한 구독이 목록에서 지워져요.</p>
+    <div class="actions">
+      <button type="button" class="btn-soft" id="btnQuickDelCancel">취소</button>
+      <button type="button" class="btn-danger" id="btnQuickDelOk">삭제</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  const __mem = {};
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return Object.prototype.hasOwnProperty.call(__mem, k) ? __mem[k] : null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch { __mem[k] = String(v); } },
+    remove(k) { try { localStorage.removeItem(k); } catch { delete __mem[k]; } },
+    keys() {
+      const out = new Set(Object.keys(__mem));
+      try { for (let i = 0; i < localStorage.length; i++) out.add(localStorage.key(i)); } catch {}
+      return Array.from(out).filter(Boolean);
+    }
+  };
+
+  const PREFIX = "sub:";
+  const CAT_ORDER = ["OTT", "AI", "음악", "쇼핑·배달", "클라우드", "생산성·기타"];
+  const CAT_COLORS = {
+    "OTT": "#EF4444",
+    "AI": "#2563EB",
+    "음악": "#10B981",
+    "쇼핑·배달": "#F59E0B",
+    "클라우드": "#0EA5E9",
+    "생산성·기타": "#8B5CF6"
+  };
+
+  function normCat(c) {
+    if (c === "영상") return "OTT";
+    if (c === "AI·생산성") return "AI";
+    if (c === "쇼핑") return "쇼핑·배달";
+    if (c === "멤버십·생활" || c === "기타") return "생산성·기타";
+    return CAT_ORDER.includes(c) ? c : "생산성·기타";
+  }
+
+  const PRESETS = [
+    // OTT
+    { name: "넷플릭스", price: 13500, cycle: "monthly", cat: "OTT", color: "#E50914" },
+    { name: "유튜브 프리미엄", price: 14900, cycle: "monthly", cat: "OTT", color: "#FF0033" },
+    { name: "티빙", price: 13500, cycle: "monthly", cat: "OTT", color: "#FF153C" },
+    { name: "디즈니+", price: 9900, cycle: "monthly", cat: "OTT", color: "#113CCF" },
+    { name: "웨이브", price: 10900, cycle: "monthly", cat: "OTT", color: "#1351F9" },
+    { name: "왓챠", price: 7900, cycle: "monthly", cat: "OTT", color: "#FF0558" },
+    // AI
+    { name: "ChatGPT Plus", price: 29000, cycle: "monthly", cat: "AI", color: "#10A37F" },
+    { name: "클로드 Pro", price: 29000, cycle: "monthly", cat: "AI", color: "#D97757" },
+    { name: "Google AI Pro", price: 29000, cycle: "monthly", cat: "AI", color: "#2563EB" },
+    { name: "퍼플렉시티 Pro", price: 29000, cycle: "monthly", cat: "AI", color: "#0F766E" },
+    { name: "커서 Pro", price: 28000, cycle: "monthly", cat: "AI", color: "#1E293B" },
+    // 음악
+    { name: "스포티파이", price: 11990, cycle: "monthly", cat: "음악", color: "#1DB954" },
+    { name: "멜론", price: 10900, cycle: "monthly", cat: "음악", color: "#00CD3C" },
+    { name: "애플뮤직", price: 8900, cycle: "monthly", cat: "음악", color: "#FA243C" },
+    { name: "지니뮤직", price: 9900, cycle: "monthly", cat: "음악", color: "#0096FF" },
+    // 쇼핑·배달
+    { name: "쿠팡와우", price: 7890, cycle: "monthly", cat: "쇼핑·배달", color: "#0074E9" },
+    { name: "네이버플러스", price: 4900, cycle: "monthly", cat: "쇼핑·배달", color: "#03C75A" },
+    { name: "배민클럽", price: 3990, cycle: "monthly", cat: "쇼핑·배달", color: "#2AC1BC" },
+    { name: "컬리멤버스", price: 1900, cycle: "monthly", cat: "쇼핑·배달", color: "#5F0080" },
+    // 클라우드
+    { name: "iCloud+", price: 3300, cycle: "monthly", cat: "클라우드", color: "#2563EB" },
+    { name: "Google One", price: 2400, cycle: "monthly", cat: "클라우드", color: "#0EA5E9" },
+    { name: "드롭박스 Plus", price: 16000, cycle: "monthly", cat: "클라우드", color: "#0061FF" },
+    // 생산성·기타
+    { name: "노션 Plus", price: 14000, cycle: "monthly", cat: "생산성·기타", color: "#1E293B" },
+    { name: "밀리의서재", price: 9900, cycle: "monthly", cat: "생산성·기타", color: "#D97706" },
+    { name: "어도비 포토그래피", price: 11000, cycle: "monthly", cat: "생산성·기타", color: "#FA0F00" },
+    { name: "MS 365 개인", price: 89000, cycle: "yearly", cat: "생산성·기타", color: "#0078D4" },
+    { name: "PS Plus", price: 7500, cycle: "monthly", cat: "생산성·기타", color: "#003791" }
+  ];
+
+  const DEFAULT_DEALS = [
+    { cat: "OTT", title: "네이버플러스·통신사 결합 혜택", badge: "결합", body: "네이버플러스 멤버십의 디지털 콘텐츠 선택이나 SKT·KT·LG U+ 구독 플랫폼 결합을 쓰면 OTT 단독 결제보다 아낄 수 있어요.", query: "OTT 통신사 결합 할인" },
+    { cat: "OTT", title: "광고형 요금제 · 연간 결제 비교", badge: "요금제", body: "혼자 보거나 가볍게 보는 OTT는 광고형 요금제나 연간 결제 할인율을 먼저 비교해 보세요. 안 보는 달은 해지 후 재구독하는 편이 유리해요.", query: "넷플릭스 티빙 할인 방법" },
+    { cat: "AI", title: "안 쓰는 달 쉬기 · 무료 티어 활용", badge: "절약", body: "AI 유료 플랜은 월 29,000원대라 여러 개 겹치기 쉬워요. 주력 1개만 남기고 나머지는 무료 티어 또는 필요할 때만 결제해 보세요.", query: "ChatGPT 클로드 구독 할인" },
+    { cat: "AI", title: "연간 결제 · 학생/가족 플랜 확인", badge: "플랜", body: "일부 AI·생산성 서비스는 연간 결제 할인이나 학생·가족 공유 혜택을 제공해요. 결제 전 공식 요금제 페이지를 확인해 보세요.", query: "AI 구독 연간결제 할인" },
+    { cat: "음악", title: "통신사 멤버십 · 가족/듀오 요금제", badge: "제휴", body: "멜론·지니·스포티파이 등은 통신사 제휴 할인이나 가족·듀오 요금제를 쓰면 1인당 단가를 크게 낮출 수 있어요.", query: "음악 스트리밍 할인 제휴" },
+    { cat: "쇼핑·배달", title: "무료배송·적립으로 월 본전 계산", badge: "체크", body: "쿠팡와우·네이버플러스·배민클럽·컬리멤버스는 이번 달 실제 받은 무료배송/적립 금액이 월 회비를 넘는지 한 번씩 점검해 보세요.", query: "배민클럽 쿠팡와우 카드 할인" },
+    { cat: "클라우드", title: "가족 공유로 저장공간 나누기", badge: "공유", body: "iCloud+나 Google One 대용량 플랜은 가족 공유를 켜면 같은 가격으로 여러 기기·가족이 함께 쓸 수 있어요.", query: "Google One iCloud 가족 공유 할인" },
+    { cat: "생산성·기타", title: "MS 365 패밀리 · 연간 결제 시즌 체크", badge: "연간", body: "MS 365·어도비·노션은 개인 월결제보다 연간 결제나 패밀리 플랜(인원 분담) 단가가 훨씬 저렴한 경우가 많아요.", query: "MS 365 어도비 할인 프로모션" }
+  ];
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const $ = (s) => document.querySelector(s);
+  const won = (n) => Math.round(n || 0).toLocaleString("ko-KR") + "원";
+
+  let currentFilter = "all";
+  let currentCatFilter = "all";
+  let currentPresetCat = "all";
+  let currentDealCat = "all";
+  let currentDealSub = "latest";
+  let currentSort = "due"; // due | price
+  let editingId = null;
+  let pendingDelId = null;
+  let formCycle = "monthly";
+  let formStatus = "keep";
+  let calYear = today.getFullYear();
+  let calMonth = today.getMonth();
+  let calSelectedDay = today.getDate();
+  let calCollapsed = store.get("sub_cal_collapsed") === "1";
+
+  function toast(msg) {
+    const el = $("#toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove("show"), 2000);
+  }
+
+  function loadSubs() {
+    const list = [];
+    for (const k of store.keys()) {
+      if (!k.startsWith(PREFIX)) continue;
+      try {
+        const obj = JSON.parse(store.get(k));
+        if (obj && obj.id && obj.name) {
+          obj.cat = normCat(obj.cat);
+          list.push(obj);
+        }
+      } catch {}
+    }
+    return list;
+  }
+
+  function saveSub(sub) {
+    store.set(PREFIX + sub.id, JSON.stringify(sub));
+  }
+
+  function removeSub(id) {
+    store.remove(PREFIX + id);
+  }
+
+  function monthlyValue(s) {
+    return s.cycle === "yearly" ? s.price / 12 : s.price;
+  }
+
+  function daysUntilNext(s) {
+    const y = today.getFullYear();
+    const m = today.getMonth();
+    const day = Math.max(1, Math.min(31, Number(s.day) || 1));
+    let next;
+    if (s.cycle === "yearly") {
+      const bm = Math.max(0, Math.min(11, (Number(s.month) || 1) - 1));
+      const maxD = new Date(y, bm + 1, 0).getDate();
+      next = new Date(y, bm, Math.min(day, maxD));
+      if (next < today) {
+        const maxD2 = new Date(y + 1, bm + 1, 0).getDate();
+        next = new Date(y + 1, bm, Math.min(day, maxD2));
+      }
+    } else {
+      const maxD = new Date(y, m + 1, 0).getDate();
+      next = new Date(y, m, Math.min(day, maxD));
+      if (next < today) {
+        const maxD2 = new Date(y, m + 2, 0).getDate();
+        next = new Date(y, m + 1, Math.min(day, maxD2));
+      }
+    }
+    return Math.round((next - today) / 86400000);
+  }
+
+  function statusBadge(st) {
+    if (st === "think") return '<span class="pill think">고민중</span>';
+    if (st === "cancel") return '<span class="pill cancel">해지예정</span>';
+    return '<span class="pill keep">유지</span>';
+  }
+
+  function iconColor(s) {
+    const p = PRESETS.find((x) => s.name.includes(x.name) || x.name.includes(s.name));
+    return s.color || (p ? p.color : CAT_COLORS[s.cat] || "#2563EB");
+  }
+
+  function escapeHtml(str) {
+    return String(str || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function renderSubItem(s, opts = {}) {
+    const d = daysUntilNext(s);
+    const dLabel = d === 0 ? "오늘 결제" : `D-${d}`;
+    const cycleLabel = s.cycle === "yearly" ? `연 ${won(s.price)} (월 ${won(monthlyValue(s))})` : `매월 ${s.day}일`;
+    const soonBadge = d <= 7 ? `<span class="pill soon">${dLabel}</span>` : "";
+    return `
+      <div class="sub-item-wrap ${opts.soft ? "soft" : ""}">
+        <button type="button" class="sub-item" data-edit="${escapeHtml(s.id)}">
+          <div class="sub-left">
+            <div class="sub-icon" style="background:${iconColor(s)}">${escapeHtml(s.name.trim().slice(0, 1))}</div>
+            <div class="sub-info">
+              <div class="sub-name-row">
+                <span class="sub-name">${escapeHtml(s.name)}</span>
+                ${statusBadge(s.status)}
+                ${soonBadge}
+              </div>
+              <div class="sub-meta">${escapeHtml(s.cat)} · ${cycleLabel}${s.memo ? " · " + escapeHtml(s.memo) : ""}</div>
+            </div>
+          </div>
+          <div class="sub-right">
+            <div class="sub-price">${won(s.price)}</div>
+            <div class="sub-cycle">${s.cycle === "yearly" ? "연간" : "월간"} · ${dLabel}</div>
+          </div>
+        </button>
+        <button type="button" class="sub-del-btn" data-quick-del="${escapeHtml(s.id)}" aria-label="${escapeHtml(s.name)} 삭제">
+          <svg class="glyph"><use href="#i-trash"/></svg>
+        </button>
+      </div>`;
+  }
+
+  function renderAll() {
+    const subs = loadSubs();
+    const totalMonth = subs.reduce((a, s) => a + monthlyValue(s), 0);
+    const totalYear = totalMonth * 12;
+    const soonCount = subs.filter((s) => daysUntilNext(s) <= 7).length;
+    const trimSubs = subs.filter((s) => s.status === "think" || s.status === "cancel");
+    const trimMonth = trimSubs.reduce((a, s) => a + monthlyValue(s), 0);
+
+    const wDays = ["일", "월", "화", "수", "목", "금", "토"];
+    $("#todayText").textContent = `${today.getMonth() + 1}월 ${today.getDate()}일(${wDays[today.getDay()]}) 기준`;
+    $("#heroMonthly").textContent = won(totalMonth);
+    $("#heroYearly").textContent = `1년 환산 ${won(totalYear)}`;
+    $("#heroCoffee").textContent = `아메리카노 약 ${Math.round(totalMonth / 4500)}잔 값`;
+    $("#statCount").textContent = `${subs.length}개`;
+    $("#statSoon").textContent = `${soonCount}건`;
+    $("#statTrim").textContent = `${trimSubs.length}개`;
+
+    $("#btnClearDemo").style.display = subs.length ? "inline-flex" : "none";
+
+    if (trimSubs.length > 0) {
+      $("#saveBanner").style.display = "flex";
+      $("#saveTitle").textContent = `정리 후보 ${trimSubs.length}개 끊으면`;
+      $("#saveSub").textContent = `매달 ${won(trimMonth)} 절약돼요`;
+      $("#saveYearly").textContent = `연 ${won(trimMonth * 12)}`;
+    } else {
+      $("#saveBanner").style.display = "none";
+    }
+
+    if (subs.length === 0) {
+      $("#homeEmpty").style.display = "block";
+      $("#homeContent").style.display = "none";
+    } else {
+      $("#homeEmpty").style.display = "none";
+      $("#homeContent").style.display = "block";
+
+      const upcoming = [...subs].sort((a, b) => daysUntilNext(a) - daysUntilNext(b)).slice(0, 4);
+      $("#upcomingList").innerHTML = upcoming.map((s) => renderSubItem(s, { soft: true })).join("");
+
+      const byCat = {};
+      subs.forEach((s) => { byCat[s.cat] = (byCat[s.cat] || 0) + monthlyValue(s); });
+      const entries = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
+      $("#catList").innerHTML = entries.map(([cat, amt]) => {
+        const pct = totalMonth > 0 ? Math.round((amt / totalMonth) * 100) : 0;
+        const c = CAT_COLORS[cat] || "#2563EB";
+        return `
+          <div class="cat-row">
+            <div class="cat-top">
+              <span>${escapeHtml(cat)} <span style="color:var(--text-muted);font-weight:600;">${pct}%</span></span>
+              <span class="amt">${won(amt)}/월</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${c}"></div></div>
+          </div>`;
+      }).join("");
+    }
+
+    // List tab (grouped by category!)
+    let filtered = currentFilter === "all" ? [...subs] : subs.filter((s) => s.status === currentFilter);
+    if (currentCatFilter !== "all") filtered = filtered.filter((s) => s.cat === currentCatFilter);
+    const sortFn = currentSort === "price"
+      ? (a, b) => monthlyValue(b) - monthlyValue(a)
+      : (a, b) => daysUntilNext(a) - daysUntilNext(b);
+
+    if (!filtered.length) {
+      $("#allList").innerHTML = `<div class="card"><div class="empty"><strong>해당 종류의 구독이 없어요</strong><p>오른쪽 위 추가 버튼이나 종류별 인기 구독에서 담아 보세요.</p></div></div>`;
+    } else {
+      const grouped = CAT_ORDER.map((cat) => {
+        const items = filtered.filter((s) => s.cat === cat).sort(sortFn);
+        if (!items.length) return "";
+        const subTotal = items.reduce((a, s) => a + monthlyValue(s), 0);
+        return `
+          <div style="margin-bottom:14px;">
+            <div class="group-head">
+              <span class="group-name"><span class="group-dot" style="background:${CAT_COLORS[cat]}"></span>${escapeHtml(cat)} <span style="color:var(--text-muted);font-weight:700;">${items.length}</span></span>
+              <span class="group-sub">월 ${won(subTotal)}</span>
+            </div>
+            <div class="sub-list">${items.map((s) => renderSubItem(s)).join("")}</div>
+          </div>`;
+      }).join("");
+      $("#allList").innerHTML = grouped;
+    }
+
+    // Trim simulator
+    $("#trimList").innerHTML = trimSubs.length
+      ? trimSubs.map((s) => renderSubItem(s, { soft: true })).join("")
+      : `<p class="hint" style="margin:0;">구독을 눌러 상태를 <strong>고민중</strong> 또는 <strong>해지예정</strong>으로 바꾸면 여기에 절약액이 모여요.</p>`;
+    $("#simTotal").textContent = `월 ${won(trimMonth)} / 연 ${won(trimMonth * 12)}`;
+
+    // Monthly calendar
+    renderCalendar(subs);
+
+    // Bind edit clicks
+    document.querySelectorAll("[data-edit]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = subs.find((x) => x.id === btn.dataset.edit);
+        if (target) openSheet(target);
+      });
+    });
+
+    // Bind quick delete trash buttons
+    document.querySelectorAll("[data-quick-del]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const target = subs.find((x) => x.id === btn.dataset.quickDel);
+        if (!target) return;
+        pendingDelId = target.id;
+        $("#quickDelDesc").textContent = `${target.name} (${won(target.price)} / ${target.cycle === "yearly" ? "연간" : "월간"})을(를) 목록에서 삭제할까요?`;
+        $("#quickDelModal").classList.add("open");
+      });
+    });
+  }
+
+  function billingDayInMonth(s, y, m) {
+    const maxD = new Date(y, m + 1, 0).getDate();
+    if (s.cycle === "yearly") {
+      if ((Number(s.month) || 1) - 1 !== m) return null;
+      return Math.min(Math.max(1, Number(s.day) || 1), maxD);
+    }
+    return Math.min(Math.max(1, Number(s.day) || 1), maxD);
+  }
+
+  function renderCalendar(subs) {
+    $("#calTitle").textContent = `${calYear}년 ${calMonth + 1}월 결제 캘린더`;
+    const firstDow = new Date(calYear, calMonth, 1).getDay();
+    const lastDate = new Date(calYear, calMonth + 1, 0).getDate();
+    const byDay = {};
+    let monthTotal = 0;
+
+    subs.forEach((s) => {
+      const bd = billingDayInMonth(s, calYear, calMonth);
+      if (bd == null) return;
+      if (!byDay[bd]) byDay[bd] = [];
+      byDay[bd].push(s);
+      monthTotal += Number(s.price) || 0;
+    });
+
+    $("#calTotal").textContent = `${calMonth + 1}월 실제 결제 예정 ${won(monthTotal)}`;
+    $("#calBody").style.display = calCollapsed ? "none" : "block";
+    $("#calToggle").textContent = calCollapsed ? "펼치기" : "접기";
+
+    if (calSelectedDay > lastDate) calSelectedDay = lastDate;
+    let html = "";
+    for (let i = 0; i < firstDow; i++) html += `<div class="cal-cell empty"></div>`;
+    for (let d = 1; d <= lastDate; d++) {
+      const items = byDay[d] || [];
+      const isToday = (calYear === today.getFullYear() && calMonth === today.getMonth() && d === today.getDate());
+      const isSel = (d === calSelectedDay);
+      const dots = items.slice(0, 3).map((it) => `<span class="cal-dot ${it.status === "think" || it.status === "cancel" ? "trim" : ""}"></span>`).join("");
+      html += `
+        <button type="button" class="cal-cell ${isToday ? "today" : ""} ${isSel ? "selected" : ""}" data-cal-day="${d}">
+          <span>${d}</span>
+          <span class="cal-dots">${dots}</span>
+        </button>`;
+    }
+    $("#calGrid").innerHTML = html;
+
+    document.querySelectorAll("[data-cal-day]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        calSelectedDay = Number(btn.dataset.calDay);
+        renderAll();
+      });
+    });
+
+    const dayItems = byDay[calSelectedDay] || [];
+    const daySum = dayItems.reduce((a, s) => a + (Number(s.price) || 0), 0);
+    $("#calDetail").innerHTML = dayItems.length
+      ? `<div class="card-head" style="margin-bottom:8px;">
+           <strong style="font-size:14px;">${calMonth + 1}월 ${calSelectedDay}일 결제 (${dayItems.length}건)</strong>
+           <span style="font-family:var(--font-num);font-size:14px;font-weight:800;color:var(--blue);">${won(daySum)}</span>
+         </div>
+         <div class="sub-list">${dayItems.map((s) => renderSubItem(s, { soft: true })).join("")}</div>`
+      : `<p class="hint" style="margin:0;text-align:center;">${calMonth + 1}월 ${calSelectedDay}일에 예정된 결제가 없어요.</p>`;
+  }
+
+  function renderDeals() {
+    const liveBox = $("#liveDealBox");
+    const tipsBox = $("#dealsList");
+    $("#dealsUpdated").textContent = currentDealSub === "latest" ? "실시간 검색" : "상시 절약 팁";
+
+    if (currentDealSub === "latest") {
+      liveBox.style.display = "block";
+      tipsBox.style.display = "none";
+      document.querySelectorAll("#liveAccList .svc-acc").forEach((el) => {
+        const cat = normCat(el.dataset.dealCat);
+        el.style.display = (currentDealCat === "all" || cat === currentDealCat) ? "block" : "none";
+      });
+    } else {
+      liveBox.style.display = "none";
+      tipsBox.style.display = "block";
+      document.querySelectorAll("#dealsList .deal-card").forEach((card) => {
+        const cat = normCat(card.dataset.dealCat);
+        card.style.display = (currentDealCat === "all" || cat === currentDealCat) ? "block" : "none";
+      });
+    }
+  }
+
+  function renderPresets() {
+    const cats = currentPresetCat === "all" ? CAT_ORDER : [currentPresetCat];
+    $("#presetGrid").innerHTML = cats.map((cat) => {
+      const list = PRESETS.map((p, i) => ({ p, i })).filter(({ p }) => p.cat === cat);
+      if (!list.length) return "";
+      return `
+        <div class="group-head">
+          <span class="group-name"><span class="group-dot" style="background:${CAT_COLORS[cat]}"></span>${escapeHtml(cat)}</span>
+          <span class="group-sub">${list.length}종</span>
+        </div>
+        <div class="preset-grid" style="margin-bottom:10px;">
+          ${list.map(({ p, i }) => `
+            <button type="button" class="preset-btn" data-preset="${i}">
+              <span class="preset-dot" style="background:${p.color}">${escapeHtml(p.name.slice(0, 1))}</span>
+              <span class="preset-txt">
+                <div class="n">${escapeHtml(p.name)}</div>
+                <div class="p">${p.cycle === "yearly" ? "연 " : ""}${won(p.price)}</div>
+              </span>
+            </button>`).join("")}
+        </div>`;
+    }).join("");
+
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = PRESETS[Number(btn.dataset.preset)];
+        openSheet(null, { name: p.name, price: p.price, cycle: p.cycle, cat: p.cat, color: p.color, day: today.getDate(), status: "keep" });
+      });
+    });
+  }
+
+  function setCycleUI(cycle) {
+    formCycle = cycle;
+    document.querySelectorAll("#segCycle button").forEach((b) => b.classList.toggle("active", b.dataset.cycle === cycle));
+    const isY = cycle === "yearly";
+    $("#fMonthWrap").style.display = isY ? "block" : "none";
+    $("#fCatWrap").style.display = isY ? "none" : "block";
+    $("#fCatAltWrap").style.display = isY ? "block" : "none";
+  }
+
+  function setStatusUI(st) {
+    formStatus = st;
+    document.querySelectorAll("#segStatus button").forEach((b) => {
+      b.className = "";
+      if (b.dataset.status === st) {
+        b.className = st === "think" ? "active-think" : st === "cancel" ? "active-cancel" : "active";
+      }
+    });
+  }
+
+  function openSheet(sub = null, preset = null) {
+    editingId = sub ? sub.id : null;
+    $("#sheetTitle").textContent = sub ? "구독 수정" : "구독 추가";
+    $("#btnAskDel").style.display = sub ? "inline-flex" : "none";
+    $("#deleteConfirm").classList.remove("open");
+
+    const src = sub || preset || {};
+    $("#fName").value = src.name || "";
+    $("#fPrice").value = src.price || "";
+    $("#fDay").value = src.day || today.getDate();
+    $("#fMonth").value = src.month || (today.getMonth() + 1);
+    const cat = normCat(src.cat || "OTT");
+    $("#fCat").value = cat;
+    $("#fCatAlt").value = cat;
+    $("#fMemo").value = src.memo || "";
+    setCycleUI(src.cycle || "monthly");
+    setStatusUI(src.status || "keep");
+    $("#modalBackdrop").classList.add("open");
+  }
+
+  function closeSheet() {
+    $("#modalBackdrop").classList.remove("open");
+    editingId = null;
+  }
+
+  function switchTab(tab) {
+    document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === "panel-" + tab));
+    document.querySelectorAll(".bnav button").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // Parse SMS text
+  function parseSms(raw) {
+    const txt = (raw || "").trim();
+    if (!txt) { toast("문자 내용을 붙여넣어 주세요"); return; }
+    let price = 0;
+    const pm = txt.match(/([0-9][0-9,]{2,})\s*원/);
+    if (pm) price = Number(pm[1].replace(/,/g, ""));
+    let day = today.getDate();
+    const dm = txt.match(/(?:^|[^0-9])(0?[1-9]|1[0-2])\s*[\/.-]\s*(0?[1-9]|[12][0-9]|3[01])(?:[^0-9]|$)/);
+    if (dm) day = Number(dm[2]);
+    let name = "";
+    let cat = "생산성·기타";
+    let color = "";
+    const hit = PRESETS.find((p) => txt.toLowerCase().includes(p.name.toLowerCase().replace(/\s+/g, "")) || txt.includes(p.name));
+    if (hit) {
+      name = hit.name; cat = hit.cat; color = hit.color;
+    } else {
+      const cleaned = txt
+        .replace(/\[Web발신\]/gi, "")
+        .replace(/(신한|삼성|현대|국민|하나|롯데|우리|농협|비씨|토스)카드/g, "")
+        .replace(/[0-9,]+원/g, "")
+        .replace(/\d{1,2}\/\d{1,2}/g, "")
+        .replace(/\d{1,2}:\d{2}/g, "")
+        .replace(/(승인|일시불|해외|누적|결제|취소|자동이체)/g, "")
+        .replace(/\s+/g, " ").trim();
+      name = cleaned.slice(0, 18) || "새 구독";
+    }
+    openSheet(null, { name, price: price || "", day, cat, color, cycle: "monthly", status: "keep", memo: "문자 입력" });
+    $("#parseHint").textContent = "자동 추출 완료! 확인 후 저장해 주세요.";
+  }
+
+  // Events
+  $("#btnOpenAdd").addEventListener("click", () => openSheet());
+  $("#btnCloseSheet").addEventListener("click", closeSheet);
+  $("#modalBackdrop").addEventListener("click", (e) => { if (e.target === $("#modalBackdrop")) closeSheet(); });
+  $("#btnGoPreset").addEventListener("click", () => switchTab("add"));
+
+  document.querySelectorAll(".bnav button").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+  document.querySelectorAll("#segCycle button").forEach((b) => b.addEventListener("click", () => setCycleUI(b.dataset.cycle)));
+  document.querySelectorAll("#segStatus button").forEach((b) => b.addEventListener("click", () => setStatusUI(b.dataset.status)));
+
+  document.querySelectorAll("#catFilterChips .chip").forEach((c) => {
+    c.addEventListener("click", () => {
+      currentCatFilter = c.dataset.cat;
+      document.querySelectorAll("#catFilterChips .chip").forEach((x) => x.classList.toggle("active", x === c));
+      renderAll();
+    });
+  });
+
+  document.querySelectorAll("#presetCatChips .chip").forEach((c) => {
+    c.addEventListener("click", () => {
+      currentPresetCat = c.dataset.pcat;
+      document.querySelectorAll("#presetCatChips .chip").forEach((x) => x.classList.toggle("active", x === c));
+      renderPresets();
+    });
+  });
+
+  document.querySelectorAll("#dealSubTabs button").forEach((b) => {
+    b.addEventListener("click", () => {
+      currentDealSub = b.dataset.dsub;
+      document.querySelectorAll("#dealSubTabs button").forEach((x) => x.classList.toggle("active", x === b));
+      renderDeals();
+    });
+  });
+
+  document.querySelectorAll("#dealCatChips .chip").forEach((c) => {
+    c.addEventListener("click", () => {
+      currentDealCat = c.dataset.dcat;
+      document.querySelectorAll("#dealCatChips .chip").forEach((x) => x.classList.toggle("active", x === c));
+      renderDeals();
+    });
+  });
+
+  document.querySelectorAll("#filterChips .chip").forEach((c) => {
+    c.addEventListener("click", () => {
+      currentFilter = c.dataset.filter;
+      document.querySelectorAll("#filterChips .chip").forEach((x) => x.classList.toggle("active", x === c));
+      renderAll();
+    });
+  });
+
+  $("#btnSort").addEventListener("click", () => {
+    currentSort = currentSort === "due" ? "price" : "due";
+    $("#btnSort").textContent = currentSort === "due" ? "결제일순" : "금액순";
+    renderAll();
+  });
+
+  $("#btnSaveSub").addEventListener("click", () => {
+    const name = $("#fName").value.trim();
+    const price = Number($("#fPrice").value);
+    const day = Math.max(1, Math.min(31, Number($("#fDay").value) || today.getDate()));
+    if (!name || !price || price <= 0) {
+      toast("서비스 이름과 금액을 입력해 주세요");
+      return;
+    }
+    const cat = formCycle === "yearly" ? $("#fCatAlt").value : $("#fCat").value;
+    const p = PRESETS.find((x) => x.name === name);
+    const sub = {
+      id: editingId || ("s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5)),
+      name, price, cycle: formCycle, day,
+      month: formCycle === "yearly" ? Number($("#fMonth").value) : undefined,
+      cat, status: formStatus,
+      memo: $("#fMemo").value.trim(),
+      color: p ? p.color : undefined
+    };
+    saveSub(sub);
+    closeSheet();
+    renderAll();
+    toast(editingId ? "수정했어요" : "추가했어요!");
+  });
+
+  $("#btnAskDel").addEventListener("click", () => $("#deleteConfirm").classList.add("open"));
+  $("#btnCancelDel").addEventListener("click", () => $("#deleteConfirm").classList.remove("open"));
+  $("#btnDoDel").addEventListener("click", () => {
+    if (editingId) removeSub(editingId);
+    closeSheet();
+    renderAll();
+    toast("삭제했어요");
+  });
+
+  $("#calToggle").addEventListener("click", () => {
+    calCollapsed = !calCollapsed;
+    store.set("sub_cal_collapsed", calCollapsed ? "1" : "0");
+    renderAll();
+  });
+
+  $("#calPrev").addEventListener("click", () => {
+    calMonth -= 1;
+    if (calMonth < 0) { calMonth = 11; calYear -= 1; }
+    calSelectedDay = 1;
+    renderAll();
+  });
+  $("#calNext").addEventListener("click", () => {
+    calMonth += 1;
+    if (calMonth > 11) { calMonth = 0; calYear += 1; }
+    calSelectedDay = 1;
+    renderAll();
+  });
+  $("#calToday").addEventListener("click", () => {
+    calYear = today.getFullYear();
+    calMonth = today.getMonth();
+    calSelectedDay = today.getDate();
+    renderAll();
+  });
+
+  $("#btnQuickDelCancel").addEventListener("click", () => {
+    pendingDelId = null;
+    $("#quickDelModal").classList.remove("open");
+  });
+  $("#quickDelModal").addEventListener("click", (e) => {
+    if (e.target === $("#quickDelModal")) {
+      pendingDelId = null;
+      $("#quickDelModal").classList.remove("open");
+    }
+  });
+  $("#btnQuickDelOk").addEventListener("click", () => {
+    if (pendingDelId) removeSub(pendingDelId);
+    pendingDelId = null;
+    $("#quickDelModal").classList.remove("open");
+    renderAll();
+    toast("삭제했어요");
+  });
+
+  $("#btnParseSms").addEventListener("click", () => parseSms($("#pasteSms").value));
+  $("#pasteSms").addEventListener("paste", () => setTimeout(() => parseSms($("#pasteSms").value), 80));
+
+  $("#btnLoadDemo").addEventListener("click", () => {
+    const samples = [
+      { id: "demo1", name: "넷플릭스", price: 13500, cycle: "monthly", day: 12, cat: "OTT", status: "keep", memo: "스탠다드" },
+      { id: "demo2", name: "유튜브 프리미엄", price: 14900, cycle: "monthly", day: Math.min(28, today.getDate() + 2), cat: "OTT", status: "keep", memo: "필수" },
+      { id: "demo3", name: "ChatGPT Plus", price: 29000, cycle: "monthly", day: 18, cat: "AI", status: "think", memo: "사용량 체크" },
+      { id: "demo4", name: "쿠팡와우", price: 7890, cycle: "monthly", day: Math.min(28, today.getDate() + 5), cat: "쇼핑·배달", status: "keep", memo: "로켓배송" },
+      { id: "demo5", name: "티빙", price: 13500, cycle: "monthly", day: 25, cat: "OTT", status: "cancel", memo: "드라마 끝나면 해지" },
+      { id: "demo6", name: "MS 365 개인", price: 89000, cycle: "yearly", month: 3, day: 10, cat: "생산성·기타", status: "keep", memo: "연간 결제" }
+    ];
+    samples.forEach(saveSub);
+    renderAll();
+    toast("예시 6개를 담았어요! 탭해서 수정해 보세요");
+  });
+
+  $("#btnExport").addEventListener("click", () => {
+    const data = JSON.stringify({ app: "sub-diet", exportedAt: new Date().toISOString(), items: loadSubs() }, null, 2);
+    const blob = new Blob([data], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "sub-diet-backup.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast("백업 파일을 만들었어요");
+  });
+
+  $("#importFile").addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        const items = Array.isArray(parsed) ? parsed : (parsed.items || []);
+        let added = 0;
+        items.forEach((it) => {
+          if (it && it.name && Number(it.price) > 0) {
+            it.id = it.id || ("s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+            saveSub(it);
+            added++;
+          }
+        });
+        renderAll();
+        toast(`${added}개 불러왔어요!`);
+      } catch {
+        toast("올바른 JSON 백업 파일이 아니에요");
+      }
+      e.target.value = "";
+    };
+    reader.readAsText(file);
+  });
+
+  $("#btnClearDemo").addEventListener("click", () => $("#clearConfirm").classList.add("open"));
+  $("#btnCancelClear").addEventListener("click", () => $("#clearConfirm").classList.remove("open"));
+  $("#btnDoClear").addEventListener("click", () => {
+    loadSubs().forEach((s) => removeSub(s.id));
+    $("#clearConfirm").classList.remove("open");
+    renderAll();
+    toast("모두 비웠어요");
+  });
+
+  renderPresets();
+  renderDeals();
+  renderAll();
+})();
+</script>
+</body>
+</html>
